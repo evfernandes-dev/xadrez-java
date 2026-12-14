@@ -1,31 +1,23 @@
 # Chess in Java
 
-Terminal chess game for two players or against a local Ollama model. The whole game runs from a single Java file with no external libraries.
+Play chess in the terminal with a friend or a local Ollama model.
+The game supports castling, en passant and promotion.
 
 ## Run
 
-Requires Java 21+.
+With JDK 21 or later, run `java Xadrez.java` or use `.\jogar.cmd` on Windows.
+Choose `1` for two players or `2` for Ollama. Enter moves like `e2 e4`.
+Type `ajuda` for help or `sair` to quit.
 
-```powershell
-.\jogar.cmd
+For the optional opponent, start Ollama with `ollama serve` and run
+`ollama pull qwen2.5:3b` in another terminal before playing.
+Set `OLLAMA_MODEL` to use a different installed model.
+
+## Offline move checks
+
+Compile and count legal move sequences from the starting position.
+
+```sh
+javac -encoding UTF-8 -d out Xadrez.java XadrezTest.java
+java -cp out XadrezTest
 ```
-
-Or run it directly:
-
-```powershell
-java Xadrez.java
-```
-
-## Ollama (optional)
-
-```powershell
-ollama serve
-```
-
-The default model is `qwen2.5:3b`. Change it with `$env:OLLAMA_MODEL`.
-
-## How to play
-
-Enter moves like `e2 e4`. The menu shows the available modes. Type `ajuda` for commands or `sair` to exit.
-
-The game validates legal moves and supports check, checkmate, stalemate, castling, en passant, promotion and draws.
