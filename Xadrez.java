@@ -35,7 +35,7 @@ public class Xadrez {
     }
 
     // Pega as jogadas de cada peca e joga fora as que deixariam o proprio rei em xeque.
-    private static List<Movimento> movimentosLegais(Posicao posicao) {
+    static List<Movimento> movimentosLegais(Posicao posicao) {
         List<Movimento> legais = new ArrayList<>();
         boolean brancas = posicao.brancasJogam;
         for (int linha = 0; linha < 8; linha++) {
@@ -639,7 +639,7 @@ public class Xadrez {
         }
     }
 
-    private static final class Posicao {
+    static final class Posicao {
 
         final char[][] tabuleiro = new char[8][8];
         boolean brancasJogam = true;
@@ -1180,7 +1180,7 @@ public class Xadrez {
         }
     }
 
-    private static final class Movimento {
+    static final class Movimento {
 
         final int l1;
         final int c1;
