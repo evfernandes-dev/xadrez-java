@@ -776,25 +776,9 @@ public class Xadrez {
                 copia.direitos[2] = false;
                 copia.direitos[3] = false;
             }
-            if (movimento.l1 == 7 && movimento.c1 == 7) {
-                copia.direitos[0] = false;
-            } else if (movimento.l1 == 7 && movimento.c1 == 0) {
-                copia.direitos[1] = false;
-            } else if (movimento.l1 == 0 && movimento.c1 == 7) {
-                copia.direitos[2] = false;
-            } else if (movimento.l1 == 0 && movimento.c1 == 0) {
-                copia.direitos[3] = false;
-            }
+            copia.revogarDireito(movimento.l1, movimento.c1);
             // E se comeram a torre no canto, o direito tambem cai.
-            if (movimento.l2 == 7 && movimento.c2 == 7) {
-                copia.direitos[0] = false;
-            } else if (movimento.l2 == 7 && movimento.c2 == 0) {
-                copia.direitos[1] = false;
-            } else if (movimento.l2 == 0 && movimento.c2 == 7) {
-                copia.direitos[2] = false;
-            } else if (movimento.l2 == 0 && movimento.c2 == 0) {
-                copia.direitos[3] = false;
-            }
+            copia.revogarDireito(movimento.l2, movimento.c2);
 
             // So existe en passant logo depois de um peao andar duas casas.
             copia.epLinha = -1;
@@ -813,6 +797,18 @@ public class Xadrez {
 
             copia.brancasJogam = !copia.brancasJogam;
             return copia;
+        }
+
+        private void revogarDireito(int linha, int coluna) {
+            if (linha == 7 && coluna == 7) {
+                direitos[0] = false;
+            } else if (linha == 7 && coluna == 0) {
+                direitos[1] = false;
+            } else if (linha == 0 && coluna == 7) {
+                direitos[2] = false;
+            } else if (linha == 0 && coluna == 0) {
+                direitos[3] = false;
+            }
         }
 
         List<Movimento> gerarPseudo(int linha, int coluna) {
